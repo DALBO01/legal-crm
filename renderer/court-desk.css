@@ -1,0 +1,560 @@
+.ct-record,
+.ct-entry,
+.ct-variant,
+.ct-target,
+.ct-proposals {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ct-source,
+.ct-line,
+.ct-line > div,
+.ct-record > div,
+.ct-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ct-source {
+  font-size: 11px;
+  font-weight: 560;
+  line-height: 1.45;
+  grid-column: 1/-1;
+  color: var(--blue, #285fa8);
+  gap: 6px;
+}
+.ct-source .icon {
+  width: 14px;
+  height: 14px;
+}
+.ct-line,
+.ct-record > div {
+  justify-content: space-between;
+}
+.ct-line :is(small, .btn),
+.ct-links-list .field > span {
+  font-size: 12px;
+}
+.ct-line small,
+.ct-variant p,
+.ct-target p,
+.ct-results small,
+.ct-matches p,
+.ct-proposals p,
+.ct-record dt {
+  color: var(--muted, #67758b);
+}
+.ct-entry,
+.ct-record,
+.ct-proposals article,
+.ct-matches {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--primary, #336896) 5%, var(--card, #fff)),
+    var(--card, #fff)
+  );
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+}
+.ct-links-list:empty {
+  display: none;
+}
+.ct-links-list,
+.ct-cards,
+.ct-proposals,
+.ct-target,
+.ct-results {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ct-entry {
+  padding-top: 9px;
+}
+.ct-entry:focus-within {
+  border-color: color-mix(in srgb, var(--primary, #2662a9) 32%, var(--border));
+}
+.ct-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 9px;
+}
+.ct-grid > .full {
+  grid-column: 1/-1;
+}
+.ct-grid label.field,
+.ct-target label {
+  display: grid;
+  font-size: 12px;
+  gap: 5px;
+  min-width: 0;
+}
+.ct-grid :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+}
+.ct-grid textarea,
+#field-courtPanel {
+  min-height: 54px;
+  resize: vertical;
+}
+.ct-line strong,
+.ct-record strong,
+.ct-variant strong,
+.ct-target strong {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.ct-line .btn.link {
+  padding-inline: 2px;
+}
+.ct-line .btn {
+  white-space: normal;
+}
+.ct-more {
+  gap: 10px !important;
+}
+.ct-cards {
+  margin: 0 18px 16px;
+}
+.ct-record dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+.ct-record dd,
+.ct-record dt {
+  margin: 0;
+}
+.ct-record .ct-source {
+  margin-top: 8px;
+}
+.ct-record > div > span,
+.ct-proposal-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  color: var(--blue, #235693);
+}
+.ct-matches summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ct-variant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ct-variant > div:first-child {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.ct-variant :is(p, small),
+.ct-target p,
+.ct-matches p,
+.ct-proposals p {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 4px 0;
+}
+.ct-variant :is(small, strong),
+.ct-target :is(small, strong) {
+  display: block;
+}
+.ct-variant + .ct-variant {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.ct-variant small,
+.ct-target > div > small {
+  font-size: 11px;
+  color: var(--blue, #235693);
+  margin-bottom: 4px;
+}
+.dialog.ct-dialog {
+  width: min(780px, calc(100vw - 28px));
+  border-radius: 20px;
+  overflow: hidden;
+}
+.ct-source[hidden] {
+  display: none;
+}
+.dialog.ct-dialog .dialog-body {
+  min-width: 0;
+  overflow: auto;
+}
+.ct-dialog .ct-variant > div {
+  max-width: 100%;
+}
+.ct-dialog .btn {
+  min-width: 0;
+  white-space: normal;
+}
+#record-form [data-hearing-courts] {
+  min-width: 0;
+}
+#record-form [data-hearing-courts][hidden] {
+  display: none;
+}
+.ct-results {
+  gap: 6px;
+}
+.ct-results > button {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--card, #fff);
+  padding: 10px 12px;
+  color: inherit;
+}
+.ct-results > button:hover {
+  background: color-mix(in srgb, var(--blue, #285fa8) 7%, var(--card, #fff));
+}
+#record-form [data-dsa] {
+  border-color: color-mix(in srgb, var(--blue, #285fa8) 30%, var(--border));
+}
+#hearing-link {
+  max-width: 100%;
+  min-width: 0;
+}
+@media (max-width: 880px) {
+  .ct-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct-record dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .ct-record dd + dt {
+    margin-top: 6px;
+  }
+  .ct-line,
+  .ct-line > div {
+    gap: 5px;
+  }
+  .ct-cards {
+    margin-inline: 10px;
+  }
+  .ct-entry,
+  .ct-record,
+  .ct-proposals article,
+  .ct-matches {
+    padding: 10px;
+  }
+}
+
+.ct-lookup {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 13px;
+}
+.ct-lookup [hidden] {
+  display: none !important;
+}
+.ct-lookup > p,
+.ct-discovery-status,
+.ct-selected-team p {
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--muted, #63758a);
+  margin: 0;
+}
+.ct-advocates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  gap: 9px;
+}
+.ct-advocates button,
+.ct-selected-team {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  text-align: left;
+  padding: 13px 15px;
+  line-height: 1.4;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  color: inherit;
+  background: var(--card, #fff);
+  font: inherit;
+}
+.ct-advocates button {
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.ct-advocates button > span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--blue, #205396);
+  background: color-mix(in srgb, var(--blue, #285fa8) 10%, var(--card, #fff));
+  font-weight: 650;
+  flex: none;
+}
+.ct-advocates button > strong {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.ct-advocates button > .icon {
+  visibility: hidden;
+  flex: none;
+}
+.ct-advocates button[aria-pressed='true'] > .icon {
+  visibility: visible;
+  color: var(--blue, #205396);
+}
+.ct-advocates button:hover,
+.ct-advocates button[aria-pressed='true'],
+.ct-selected-team {
+  border-color: color-mix(in srgb, var(--blue, #285fa8) 72%, var(--border));
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--blue, #285fa8) 8%, var(--card, #fff)),
+    var(--card, #fff)
+  );
+}
+.ct-advocates button:focus-visible {
+  outline: 2px solid var(--blue, #285fa8);
+  outline-offset: 2px;
+}
+.ct-selected-team > .icon {
+  color: var(--blue, #285fa8);
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+.ct-selected-team p {
+  font-size: 12px;
+  margin: 3px 0 0;
+}
+.ct-narrow input {
+  min-width: 0;
+  width: 100%;
+}
+.ct-lookup .ct-proposals:empty {
+  display: none;
+}
+.ct-lookup .ct-proposals article {
+  padding: 14px 16px;
+}
+.ct-finder .dialog-body {
+  overscroll-behavior: contain;
+}
+@media (max-width: 560px) {
+  .ct-lookup .ct-actions,
+  .ct-lookup .ct-actions button {
+    width: 100%;
+  }
+  .ct-advocates button {
+    padding: 9px;
+  }
+  .ct-advocates button > span {
+    width: 32px;
+    height: 32px;
+  }
+  .ct-lookup {
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-advocates button {
+    transition: none;
+  }
+}
+
+/* Participants belong to the selected proceeding. The case form only stores
+   the IDs of clients actually picked below this panel. */
+.ct-parties,
+.ct-choose {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ct-parties {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.ct-parties ul {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  max-height: 205px;
+  overflow: auto;
+}
+.ct-parties li {
+  display: grid;
+  grid-template-columns: minmax(74px, 31%) minmax(0, 1fr);
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.ct-parties li span,
+.ct-party-options button > span {
+  color: var(--muted, #67758b);
+}
+.ct-parties b,
+.ct-choose b {
+  font-weight: 540;
+}
+.ct-parties li.ct-likely b,
+.ct-party-title small {
+  color: var(--blue, #235693);
+}
+.ct-choose {
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  padding: 12px;
+  background: color-mix(in srgb, var(--blue, #3976c7) 4%, var(--card, #fff));
+}
+.ct-party-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-weight: 610;
+  font-size: 13px;
+}
+.ct-party-title .icon,
+.ct-party-options .icon {
+  width: 16px;
+  height: 16px;
+}
+.ct-party-title small {
+  font-weight: 500;
+  margin-inline-start: auto;
+}
+.ct-party-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 8px;
+  max-height: 205px;
+  overflow: auto;
+  padding: 3px;
+}
+.ct-party-options button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 7px;
+  align-content: center;
+  font: inherit;
+  color: inherit;
+  line-height: 1.35;
+  min-height: 56px;
+  border-radius: 12px;
+  text-align: left;
+  padding: 8px 10px;
+  cursor: pointer;
+  background: var(--card, #fff);
+  border: 1px solid var(--border);
+}
+.ct-party-options button > span {
+  font-size: 11px;
+  grid-column: 1;
+}
+.ct-party-options button > b {
+  font-size: 13px;
+  grid-column: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ct-party-options .icon {
+  grid-area: 1/2/3/3;
+  align-self: center;
+  color: var(--blue, #235693);
+  visibility: hidden;
+}
+.ct-party-options button:hover,
+.ct-party-options button[aria-pressed='true'] {
+  border-color: var(--blue, #235693);
+}
+.ct-party-options button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--blue, #3976c7) 8%, var(--card, #fff));
+}
+.ct-party-options button[aria-pressed='true'] .icon {
+  visibility: visible;
+}
+.ct-choose > .ct-party-hint {
+  line-height: 1.45;
+  font-size: 12px;
+  color: var(--muted, #67758b);
+}
+#record-form .ct-selected-team {
+  flex-direction: row;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  #record-form .ct-selected-team > .icon {
+    display: none;
+  }
+}
+.ct-additions {
+  justify-content: flex-start;
+}
+.ct-additions > div {
+  column-gap: 18px;
+}
+.ct-entry[data-automatic] [data-action='ct-remove'] {
+  display: none;
+}
+@media (max-width: 560px) {
+  .ct-parties li {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .ct-party-title small {
+    margin-inline-start: 0;
+  }
+  .ct-dialog .ct-variant > div:first-child {
+    flex-basis: 100%;
+  }
+}
+
+.ct-instance-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  align-items: center;
+  margin: 0 0 14px;
+}
+.ct-instance-bar .btn.link {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--blue, #235693) 5%, var(--card, #fff));
+  font-size: 12px;
+  min-height: 30px;
+  height: auto;
+  white-space: normal;
+  padding: 5px 10px;
+}
+.ct-instance-bar .btn.link:hover {
+  background: color-mix(in srgb, var(--blue, #235693) 11%, var(--card, #fff));
+}
+.ct-instance-bar .btn.link[data-action='ct-add-to-case'] {
+  margin-inline-start: auto;
+  background: none;
+}
+.ct-record:focus,
+.case-court-facts[tabindex]:focus {
+  outline: 2px solid color-mix(in srgb, var(--blue, #235693) 60%, transparent);
+  outline-offset: 3px;
+  border-radius: 12px;
+}

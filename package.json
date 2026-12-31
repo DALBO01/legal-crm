@@ -1,0 +1,40 @@
+{
+  "name": "legal-crm-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "dependencies": {
+    "@tiptap/core": "3.31.4",
+    "@tiptap/extension-details": "3.31.4",
+    "@tiptap/extension-highlight": "3.31.4",
+    "@tiptap/extension-image": "3.31.4",
+    "@tiptap/extension-placeholder": "3.31.4",
+    "@tiptap/extension-table": "3.31.4",
+    "@tiptap/extension-task-item": "3.31.4",
+    "@tiptap/extension-task-list": "3.31.4",
+    "@tiptap/markdown": "3.31.4",
+    "@tiptap/pm": "3.31.4",
+    "@tiptap/starter-kit": "3.31.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  },
+  "description": "Юридична CRM",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node --env-file-if-exists=.env server/node.mjs",
+    "desktop": "npm run build && electron .",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run build && npm test && node scripts/check-release.mjs",
+    "test:browser": "npm run build && node scripts/browser-test.mjs",
+    "key": "node scripts/key.mjs",
+    "setup": "node scripts/setup.mjs"
+  },
+  "optionalDependencies": {
+    "electron": "44.5.1"
+  }
+}

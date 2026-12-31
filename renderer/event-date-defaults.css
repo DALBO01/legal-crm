@@ -1,0 +1,146 @@
+/* Same field bounds and native picker, with only month/year initially filled. */
+.event-date-field {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 8px 9px;
+  border: 1px solid #ccd7e1;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--text);
+  line-height: 20px;
+  cursor: text;
+}
+.event-date-field:focus-within {
+  border-color: #4288c2;
+  box-shadow: 0 0 0 2px #075caf12;
+}
+.event-date-field .event-date-part,
+.field .event-date-field > .event-date-part {
+  flex: none;
+  width: 2.1ch;
+  min-width: 0;
+  max-width: none;
+  height: 20px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 20px;
+  box-shadow: none !important;
+  outline: none;
+  text-align: center;
+}
+.event-date-field .event-date-year,
+.field .event-date-field > .event-date-year {
+  width: 4.5ch;
+}
+.event-date-part::placeholder {
+  color: #8c9baa;
+  opacity: 1;
+  font-size: 11px;
+}
+.event-date-separator {
+  flex: none;
+  color: #7b8b9b;
+  font-size: 12px;
+}
+.event-date-gap {
+  width: 6px;
+}
+.event-date-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  padding: 3px;
+  border-radius: 3px;
+  color: #6a7e90;
+}
+.event-date-picker:hover {
+  background: #edf4fa;
+  color: var(--blue);
+}
+.event-date-picker:focus-visible {
+  outline: 2px solid #4288c2;
+  outline-offset: 1px;
+}
+.event-date-picker .icon {
+  width: 15px;
+  height: 15px;
+}
+.event-date-field > .event-date-native {
+  position: absolute !important;
+  bottom: 0;
+  right: 0;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+}
+.event-date-field.invalid-date {
+  border-color: #b44942;
+}
+.event-date-field.is-disabled {
+  background: #f3f5f7;
+  color: #8b99a7;
+}
+.event-date-part:disabled {
+  opacity: 1;
+}
+.roadmap-compose-footer .event-date-field {
+  width: 138px;
+  max-width: 138px;
+  height: 29px;
+  padding: 4px 6px;
+  gap: 0;
+  font-size: 11px;
+  flex: none;
+}
+.roadmap-compose-footer .event-date-field > .event-date-part {
+  width: 2.1ch;
+  height: 19px;
+  padding: 0;
+  font-size: 11px;
+}
+.roadmap-compose-footer .event-date-field > .event-date-year {
+  width: 4.5ch;
+}
+.roadmap-compose-footer .event-date-picker {
+  height: 22px;
+  min-height: 22px;
+  width: 22px;
+  min-width: 22px;
+  padding: 3px;
+}
+.matter-editor .event-date-field {
+  height: 36px;
+  font-size: 12px;
+}
+.calendar-inspector .inspector-count:has(.btn) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.case-event-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+#case-hearing-history .case-event-when {
+  min-width: 86px;
+}

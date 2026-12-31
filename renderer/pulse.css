@@ -1,0 +1,1628 @@
+/* The shared Day backdrop lives in dashboard-layout.css. Nothing here applies
+   unless the current workspace is displaying Pulse. */
+#workspace:has(> .pulse-surface) {
+  --nav: #063560; /* My Day uses this navy underneath the selected LEX accent. */
+  --pulse-teal: #108976;
+  --pulse-purple: #7960bf;
+  --pulse-amber: #b77628;
+  --pulse-rose: #b54e76;
+  --px: 18px;
+  --gap: 12px;
+  --track: color-mix(in srgb, var(--navy) 8%, transparent);
+  --tint: color-mix(in srgb, var(--blue) 8%, transparent);
+  --stroke: #ffffffdf;
+  --caption: var(--muted);
+  --ink: var(--accent);
+  padding-bottom: 24px;
+  & .pulse-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+  }
+  & :is(button, select, summary) {
+    cursor: pointer;
+    transition:
+      background-color 0.17s,
+      box-shadow 0.17s,
+      transform 0.18s,
+      color 0.15s;
+  }
+  & :is(button, select, summary, input):focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+  & :is(button, select):disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  & button:active:not(:disabled) {
+    transform: scale(0.986);
+  }
+  & .btn.link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border: 0;
+    box-shadow: none;
+    min-width: 0;
+    padding: 4px 7px;
+    font-size: 12px;
+    font-weight: 560;
+    line-height: 1.4;
+    height: auto;
+    min-height: 28px;
+    border-radius: 9px;
+    color: var(--blue);
+    text-decoration: none;
+    white-space: normal;
+    background: none;
+  }
+  & .btn.link .icon {
+    width: 14px;
+    height: 14px;
+  }
+  & .btn.link:hover {
+    background: var(--tint);
+  }
+  & .inline-empty {
+    margin: auto 0;
+    padding: 22px var(--px);
+    color: var(--muted);
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  & .icon {
+    flex: none;
+    stroke-width: 1.7;
+    stroke: currentColor;
+    fill: none;
+  }
+  & :is(strong, b, .pulse-month, .pulse-number) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sticky range controls and a single segmented switch. */
+  & .workspace-heading {
+    display: grid;
+    grid-template-areas: 'title sections filters';
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    isolation: isolate;
+    padding: 21px 0 16px;
+    background: none;
+  }
+  & .workspace-heading::after {
+    display: none;
+  }
+  & .workspace-heading::before {
+    position: absolute;
+    content: '';
+    pointer-events: none;
+    z-index: -1;
+    inset: 0 0 4px;
+    border-radius: 0 0 20px 20px;
+    background: color-mix(in srgb, var(--sky) 88%, transparent);
+    backdrop-filter: var(--blur);
+    box-shadow:
+      0 1px 0 #fff9,
+      0 3px 18px #1739570c;
+    animation: pulse-sticky linear both;
+    animation-timeline: scroll(nearest block);
+    animation-range: 0 10px;
+  }
+  & .pulse-head {
+    display: contents;
+  }
+  & .pulse-head > div:first-child {
+    grid-area: title;
+  }
+  & .pulse-head h1 {
+    font-size: 27px;
+    font-weight: 710;
+    line-height: 1.13;
+    letter-spacing: -0.04em;
+    color: var(--navy);
+    margin: 0;
+  }
+  & .pulse-head .subtitle {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  & .pulse-head > .actions {
+    grid-area: filters;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    gap: 7px;
+    justify-content: flex-end;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  & .pulse-filter {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin: 0;
+    min-width: 0;
+    max-width: 208px;
+    color: var(--navy);
+    border-radius: 100px;
+    background: linear-gradient(160deg, #ffffffdf, #f5faff99);
+    backdrop-filter: var(--blur);
+    box-shadow:
+      var(--shine),
+      0 1px 3px #0e304512,
+      0 4px 8px #10385605;
+  }
+  & .pulse-filter:not(:first-child) {
+    flex: none;
+  }
+  & .pulse-filter .icon {
+    position: absolute;
+    pointer-events: none;
+    width: 15px;
+    height: 15px;
+  }
+  & .pulse-filter .icon:first-child {
+    left: 13px;
+    color: var(--blue);
+  }
+  & .pulse-filter .icon:last-child {
+    right: 11px;
+    width: 14px;
+    color: var(--muted);
+  }
+  & .pulse-filter select {
+    appearance: none;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 37px;
+    min-height: 37px;
+    margin: 0;
+    padding: 0 29px 0 35px;
+    border-radius: inherit;
+    border: 1px solid #fffc;
+    background: none;
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+    color: inherit;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  & .pulse-filter:hover {
+    background-color: white;
+    transform: translateY(-1px);
+  }
+  & .pulse-tabs {
+    grid-area: sections;
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    margin: 0;
+    padding: 3px;
+    justify-self: center;
+    max-width: 100%;
+    min-width: 0;
+    overflow: visible;
+    border: 1px solid #ffffffc9;
+    border-radius: 100px;
+    background: #ffffff6b;
+    backdrop-filter: var(--blur);
+    box-shadow:
+      var(--shine),
+      0 2px 6px #152b4c0b;
+  }
+  & .pulse-tabs .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    height: 33px;
+    min-height: 33px;
+    margin: 0;
+    border: 0;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    line-height: 17px;
+    color: var(--text);
+    box-shadow: none;
+    background: none;
+    padding: 0 14px;
+  }
+  & .pulse-tabs .btn:not(.active):hover {
+    background: #ffffffa6;
+    color: var(--blue);
+  }
+  & .pulse-tabs .btn.active {
+    color: white;
+    background: linear-gradient(165deg, color-mix(in srgb, var(--blue), white 16%), var(--blue));
+    box-shadow:
+      inset 0 1px 1px #ffffff59,
+      0 3px 9px color-mix(in srgb, var(--blue) 23%, transparent);
+  }
+  & .pulse-tabs .btn.active:focus-visible {
+    outline-color: white;
+  }
+  & .pulse-tabs .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* The summary row uses the same proportions and touch targets as My Day. */
+  & .pulse-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  & :is(.pulse-metric, .pulse-panel, .pulse-drill, .pulse-forecast-section) {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--stroke);
+    border-radius: 21px;
+    background: var(--glass);
+    backdrop-filter: var(--blur);
+    box-shadow: var(--shine), var(--float);
+    color: var(--navy);
+    text-align: left;
+  }
+  & .pulse-metric {
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'icon title value' 'icon caption value';
+    gap: 4px 12px;
+    padding: 13px 17px;
+    border-radius: 19px;
+    min-height: 80px;
+    letter-spacing: 0;
+  }
+  & .pulse-metric:nth-child(2),
+  & .pulse-sectors,
+  & .pulse-ages {
+    --ink: var(--pulse-purple);
+  }
+  & .pulse-metric:nth-child(3),
+  & .pulse-practice,
+  & .pulse-income {
+    --ink: var(--pulse-teal);
+  }
+  & .pulse-next {
+    --ink: var(--pulse-amber);
+  }
+  & .pulse-metric > i {
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 13px;
+    color: var(--ink);
+    background: color-mix(in srgb, currentColor 10%, #ffffffa8);
+    box-shadow: inset 0 0.5px 1px #fff8;
+  }
+  & .pulse-metric > i .icon {
+    width: 21px;
+    height: 21px;
+  }
+  & .pulse-metric-label {
+    grid-area: title;
+    align-self: end;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  & .pulse-metric > strong {
+    grid-area: value;
+    font-size: 28px;
+    font-weight: 610;
+    letter-spacing: -0.045em;
+    line-height: 1.17;
+    overflow-wrap: anywhere;
+  }
+  & .pulse-metric > small {
+    grid-area: caption;
+    align-self: start;
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.32;
+    font-weight: 450;
+  }
+  & .pulse-metric:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+  & .pulse-period-note,
+  & .pulse-cash-strip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    margin: -3px 4px;
+    color: color-mix(in srgb, var(--muted) 62%, var(--navy));
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  & .pulse-period-note > .icon {
+    width: 15px;
+    height: 15px;
+  }
+  & .pulse-period-note .btn.link {
+    padding: 1px 3px;
+    min-height: 19px;
+  }
+  & .pulse-grid {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1.57fr) minmax(0, 1fr);
+  }
+  & .pulse-panel {
+    container: pulse-panel / inline-size;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0;
+  }
+  & .pulse-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    padding: 16px var(--px) 10px;
+  }
+  & :is(.pulse-panel-heading, .pulse-source-heading) h3 {
+    color: inherit;
+    font-weight: 655;
+    font-size: 15px;
+    line-height: 1.3;
+    letter-spacing: -0.021em;
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+  & :is(.pulse-panel-heading, .pulse-source-heading) p {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--caption);
+    margin: 3px 0 0;
+  }
+  & :is(.pulse-panel-heading, .pulse-source-heading) > .icon,
+  & summary > .icon:first-child {
+    width: 29px;
+    height: 29px;
+    flex: none;
+    padding: 6px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    color: var(--ink);
+    stroke-width: 1.8;
+  }
+  & .pulse-panel > .btn.link,
+  & .pulse-drill > .btn.link {
+    align-self: flex-start;
+    margin: 0 calc(var(--px) - 6px) 10px;
+  }
+
+  /* Water is a decorative layer. The chart and its labels never distort. */
+  & .pulse-feature {
+    --chart-0: #f6fbff;
+    --chart-1: #61ebd3;
+    --chart-2: #ffcf91;
+    --negative: #ffafc5;
+    --caption: #f3f8ff;
+    --guide: #ffffff20;
+    --pick: #ffffff19;
+    --px: 20px;
+    background: linear-gradient(120deg, #152e5b, #396dbe);
+    color: white;
+    backdrop-filter: none;
+    border-color: #fff6;
+    box-shadow:
+      inset 0 1px 1px #fff5,
+      0 8px 22px #1a529b21,
+      0 2px 3px #1730520c;
+  }
+  & .pulse-feature::before,
+  & .pulse-feature::after {
+    position: absolute;
+    content: '';
+    inset: -1px;
+    pointer-events: none;
+    z-index: -1;
+  }
+  & .pulse-feature::before {
+    background: var(--glass-art) right center / 100% 100% no-repeat;
+    filter: hue-rotate(var(--flow));
+  }
+  & .pulse-feature::after {
+    background:
+      linear-gradient(90deg, #071e47a8, transparent 90%),
+      linear-gradient(0deg, #081d46db, #092456a8 70%, #09245615);
+  }
+  & .pulse-feature .pulse-panel-heading > .icon {
+    color: #fff;
+    border-radius: 50%;
+    background: #fff2;
+    box-shadow: inset 0 1px 0 #fff4;
+  }
+  & .pulse-feature button:focus-visible {
+    outline-color: white;
+  }
+  & .pulse-load {
+    --chart-0: var(--accent);
+    --chart-1: var(--pulse-teal);
+    --chart-2: var(--pulse-amber);
+  }
+  & .pulse-months {
+    --bar-h: clamp(92px, 17cqw, 150px);
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-content: center;
+    gap: 4px;
+    padding: 5px calc(var(--px) - 6px) 8px;
+  }
+  & .pulse-months.is-flat {
+    --bar-h: 42px;
+  }
+  & .pulse-month {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 6px 0;
+    gap: 8px;
+    min-width: 0;
+    position: relative;
+    color: inherit;
+    background: none;
+    border-radius: 12px;
+  }
+  & .pulse-month[aria-current] {
+    background: var(--pick, var(--tint));
+  }
+  & .pulse-month:hover,
+  & .pulse-month:focus-visible {
+    background: color-mix(in srgb, currentColor 13%, transparent);
+  }
+  & .pulse-feature .pulse-month-value {
+    text-shadow: 0 1px 3px #0e122f55;
+  }
+  & .pulse-month-value {
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 1.2;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  & .pulse-month-label {
+    font-size: 11.5px;
+    font-weight: 510;
+    line-height: 1.25;
+    color: var(--caption);
+    white-space: nowrap;
+  }
+  & .pulse-month[aria-current] .pulse-month-label {
+    font-weight: 720;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & .pulse-month-plot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    position: relative;
+    width: 100%;
+    height: var(--bar-h);
+    background: repeating-linear-gradient(
+      to top,
+      var(--guide, var(--line)) 0 1px,
+      transparent 1px 33.33%
+    );
+  }
+  & .pulse-month-plot > i {
+    display: block;
+    height: var(--bar-height);
+    width: clamp(4px, 24%, 16px);
+    border-radius: 5px 5px 1px 1px;
+    transform-origin: bottom;
+    background-color: var(--series-color);
+    box-shadow: inset 0 1px 1px #ffffff42;
+  }
+  & .pulse-month.is-future .pulse-month-plot > i {
+    opacity: 0.68;
+  }
+  & .pulse-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding: 0 var(--px) 16px;
+  }
+  & .pulse-legend > span {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--caption);
+  }
+  & .pulse-legend i {
+    display: inline-block;
+    background: var(--series-color);
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+  }
+  & .pulse-series-0 {
+    --series-color: var(--chart-0);
+  }
+  & .pulse-series-1 {
+    --series-color: var(--chart-1);
+  }
+  & .pulse-series-2 {
+    --series-color: var(--chart-2);
+  }
+  & .pulse-month .negative {
+    --series-color: var(--negative);
+  }
+  & .pulse-donut-area {
+    flex: 1;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 39%) minmax(0, 1fr);
+    gap: clamp(13px, 4cqw, 30px);
+    padding: 8px var(--px) 18px;
+  }
+  & .pulse-donut {
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 2px;
+    width: min(100%, 178px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  & .pulse-donut::before {
+    position: absolute;
+    content: '';
+    inset: 0;
+    background: var(--pulse-ring);
+    border-radius: 50%;
+    mask-image: radial-gradient(closest-side, transparent 77%, black 78%, black 99%, transparent 100%);
+  }
+  & .pulse-donut strong {
+    font-size: clamp(24px, 7cqw, 34px);
+    font-weight: 630;
+    letter-spacing: -0.045em;
+  }
+  & .pulse-donut span {
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  & .pulse-donut-legend {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    min-width: 0;
+  }
+  & .pulse-donut-legend button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    padding: 7px;
+    line-height: 1.3;
+    color: var(--text);
+    border-radius: 10px;
+    text-align: left;
+    min-width: 0;
+  }
+  & .pulse-donut-legend i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+  }
+  & .pulse-donut-legend span {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  & .pulse-donut-legend strong {
+    font-size: 13px;
+    font-weight: 630;
+    letter-spacing: -0.01em;
+  }
+  & .pulse-bars,
+  & .pulse-income-areas,
+  & .pulse-stage-age {
+    display: flex;
+    flex-direction: column;
+    padding: 4px calc(var(--px) - 7px) 13px;
+    gap: 3px;
+  }
+  & .pulse-bar,
+  & .pulse-income-areas > button,
+  & .pulse-stage-age > button {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(24px, auto);
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    font-size: 13px;
+    gap: 12px;
+    padding: 9px 7px;
+    line-height: 1.35;
+    color: var(--text);
+    border-radius: 11px;
+    overflow-wrap: anywhere;
+  }
+  & :is(.pulse-bar, .pulse-income-areas button, .pulse-stage-age button) strong {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  & .pulse-bar-track,
+  & .pulse-age-track,
+  & .pulse-income-areas i,
+  & .pulse-series-meter > i {
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    height: 7px;
+    background: var(--track);
+  }
+  & .pulse-bar-track > i,
+  & .pulse-age-track > b,
+  & .pulse-income-areas b,
+  & .pulse-series-meter b {
+    display: block;
+    width: var(--bar-size, 100%);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(115deg, color-mix(in srgb, var(--ink) 72%, white), var(--ink));
+    transform-origin: left;
+  }
+  & .pulse-stage-age > button {
+    grid-template-columns: minmax(0, 1.6fr) minmax(46px, 1fr) minmax(45px, auto);
+    padding-block: 7px;
+  }
+  & .pulse-stage-age small,
+  & .pulse-record small {
+    display: block;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  & .pulse-work-sectors {
+    padding: 4px calc(var(--px) - 7px) 13px;
+  }
+  & .pulse-work-sectors > button,
+  & .pulse-sector-labels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(40px, 0.48fr) minmax(70px, 0.71fr) minmax(58px, 0.6fr);
+    width: 100%;
+    gap: 7px;
+    align-items: center;
+    padding: 10px 7px;
+    text-align: left;
+    line-height: 1.3;
+    font-size: 12.5px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+    color: var(--text);
+  }
+  & .pulse-sector-labels {
+    padding-block: 4px 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  & .pulse-work-sectors strong {
+    font-size: 13px;
+    font-weight: 580;
+  }
+  & .pulse-sector-labels > span:not(:first-child),
+  & .pulse-work-sectors strong {
+    text-align: right;
+  }
+
+  /* Source records keep case numbers, dates and access to the original record. */
+  & .pulse-attention,
+  & .pulse-source-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 calc(var(--px) - 7px) 8px;
+  }
+  & .pulse-record {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    gap: 11px;
+    padding: 10px 7px;
+    min-width: 0;
+    border-radius: 11px;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  & .pulse-record + .pulse-record,
+  & .pulse-contract-row + .pulse-contract-row,
+  & .pulse-work-sectors > button + button {
+    background-image: linear-gradient(var(--line), var(--line));
+    background-size: calc(100% - 14px) 1px;
+    background-position: top;
+    background-repeat: no-repeat;
+  }
+  & .pulse-record-copy {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & .pulse-record strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 590;
+    line-height: 1.35;
+  }
+  & .pulse-number,
+  & .pulse-contract-case > strong {
+    color: var(--blue);
+    font-size: 11.5px;
+    font-weight: 550;
+    letter-spacing: 0.02em;
+    max-width: 32%;
+    overflow-wrap: anywhere;
+    background: var(--tint);
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+  & .pulse-record > .icon {
+    width: 15px;
+    height: 15px;
+    color: var(--muted);
+  }
+  & .pulse-source-heading {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    padding: 14px var(--px);
+    border-bottom: 1px solid var(--line);
+  }
+  & .pulse-source-heading > div,
+  & .pulse-source-heading > h3 {
+    flex: 1;
+    min-width: 0;
+  }
+  & .pulse-source-heading > .icon-btn {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    box-shadow: none;
+    border: 0;
+    color: var(--blue);
+    background: var(--tint);
+  }
+  &
+    :is(
+      .pulse-donut-legend button,
+      .pulse-bar,
+      .pulse-work-sectors button,
+      .pulse-stage-age button,
+      .pulse-record,
+      .pulse-contract-row,
+      .pulse-finance-case,
+      .pulse-income-areas button,
+      .pulse-source-heading > .icon-btn
+    ):hover {
+    background-color: var(--tint);
+  }
+
+  /* Currency, settlement and forecast views. */
+  & .pulse-money-cards .pulse-metric {
+    container-type: inline-size;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'icon title title' 'value value value' 'caption caption caption' 'link link link';
+    gap: 7px 10px;
+    align-content: start;
+    grid-template-rows: auto auto 1fr auto;
+    padding-block: 15px 10px;
+  }
+  & .pulse-money-cards .pulse-metric > i {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+  }
+  & .pulse-money-cards .pulse-metric > i .icon {
+    width: 17px;
+    height: 17px;
+  }
+  & .pulse-money-cards .pulse-metric-label {
+    align-self: center;
+  }
+  & .pulse-money-cards .pulse-metric > strong {
+    font-size: min(clamp(22px, 8.2cqw, 31px), max(16px, 185cqw / var(--amount-length)));
+    color: var(--navy);
+    text-wrap: balance;
+  }
+  & .pulse-metric-link {
+    grid-area: link;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 550;
+  }
+  & .pulse-metric-link .icon {
+    height: 13px;
+    width: 13px;
+  }
+  & .pulse-cash-strip {
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    justify-content: space-between;
+  }
+  & .pulse-cash-strip .btn.link {
+    margin-left: -6px;
+    text-align: left;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & .pulse-income-areas > button {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.73fr) minmax(0, 1fr);
+    padding-block: 11px;
+  }
+  & .pulse-income-areas strong {
+    font-size: 12px;
+  }
+  & .pulse-income-areas:has(> button:only-child) {
+    margin-block: auto;
+  }
+  & .pulse-income-areas > button:only-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    font-weight: 550;
+  }
+  & .pulse-income-areas > button:only-child strong {
+    font-size: clamp(20px, 5.3cqw, 29px);
+    text-align: left;
+    letter-spacing: -0.03em;
+    grid-row: 2;
+  }
+  & .pulse-income-areas > button:only-child i {
+    grid-row: 3;
+  }
+  @container day-view (min-width:1091px) {
+    & :is(.pulse-donut-legend, .pulse-work-sectors, .pulse-income-areas, .pulse-stage-age, .pulse-bars) {
+      max-height: 288px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--track) transparent;
+    }
+  }
+  & .pulse-contracts {
+    --chart-0: #869bb6;
+    --chart-1: var(--pulse-teal);
+    --chart-2: var(--accent);
+  }
+  & .pulse-contract-chart {
+    padding: 0 calc(var(--px) - 7px) 10px;
+  }
+  & .pulse-contract-row {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+    align-items: center;
+    gap: 24px;
+    text-align: left;
+    padding: 15px 7px;
+    border-radius: 12px;
+    color: var(--navy);
+  }
+  & .pulse-contract-case {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 560;
+    overflow-wrap: anywhere;
+  }
+  & .pulse-contract-case > strong {
+    flex: none;
+  }
+  & .pulse-contract-case > span {
+    margin-top: 4px;
+  }
+  & .pulse-contract-series {
+    display: grid;
+    gap: 7px;
+  }
+  & .pulse-series-meter {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.78fr) minmax(45px, 1.45fr) minmax(110px, 0.65fr);
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  & .pulse-series-meter > strong {
+    text-align: right;
+    font-size: 12px;
+    font-weight: 560;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  & .pulse-series-meter > i {
+    height: 6px;
+  }
+  & .pulse-series-meter b {
+    --ink: var(--series-color);
+  }
+  & .pulse-source-heading > strong {
+    max-width: 42%;
+    font-size: 19px;
+    font-weight: 620;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+  & .pulse-finance-source {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(110px, auto);
+    gap: 14px;
+    padding: 7px var(--px) 7px calc(var(--px) - 7px);
+    border-bottom: 1px solid var(--line);
+  }
+  & .pulse-finance-source:last-child {
+    border-bottom: none;
+  }
+  & .pulse-finance-case {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    min-width: 0;
+    color: var(--navy);
+    border-radius: 11px;
+    padding: 7px;
+    overflow-wrap: anywhere;
+  }
+  & .pulse-finance-case-name {
+    font-size: 13px;
+    font-weight: 580;
+    line-height: 1.4;
+  }
+  & .pulse-finance-payee {
+    color: var(--blue);
+    font-weight: 550;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  & .pulse-finance-case small {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  & .pulse-source-value {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 7px;
+    max-width: 100%;
+    min-width: 0;
+    text-align: right;
+  }
+  & .pulse-source-value > strong {
+    font-size: 14px;
+    font-weight: 610;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  & .pulse-source-note {
+    line-height: 1.5;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+    padding: 2px var(--px) 14px;
+  }
+  & .pulse-confirm {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 8px var(--px) 14px;
+  }
+  & .pulse-confirm input {
+    margin: 1px 0 0;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  & .pulse-forecast {
+    margin: 0 var(--px) 17px;
+    border-radius: 15px;
+    background: var(--tint);
+    padding: 16px;
+    display: grid;
+    gap: 8px;
+  }
+  & .pulse-forecast > strong {
+    font-size: 27px;
+    font-weight: 610;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+  & .pulse-forecast > span {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  & :is(.pulse-methods, .pulse-forecast-section) > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    line-height: 1.35;
+    padding: 14px var(--px);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  & :is(.pulse-methods, .pulse-forecast-section) > summary > .icon:last-child {
+    margin-left: auto;
+    width: 16px;
+    height: 16px;
+  }
+  & :is(.pulse-methods, .pulse-forecast-section)[open] > summary > .icon:last-child {
+    transform: rotate(180deg);
+  }
+  & :is(.pulse-methods, .pulse-forecast-section) > summary:hover {
+    color: var(--blue);
+  }
+  & .pulse-forecast-section > summary > span {
+    font-size: 12px;
+    font-weight: 450;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  & .pulse-methods {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  & .pulse-methods > summary {
+    font-size: 12px;
+    width: fit-content;
+    padding: 7px 4px;
+    font-weight: 540;
+    letter-spacing: 0;
+    border-radius: 8px;
+  }
+  & .pulse-methods > summary > .icon:first-child {
+    color: inherit;
+    background: none;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+  }
+  & .pulse-methods > div {
+    max-width: 830px;
+    line-height: 1.6;
+    padding-inline: 4px;
+  }
+  & .pulse-methods p {
+    margin: 6px 0 12px;
+  }
+
+  /* At compact sizes the two halves of the year wrap into distinct rows. */
+  @container day-view (max-width:1090px) {
+    & .workspace-heading {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'title filters' 'sections sections';
+      gap: 11px;
+      padding: 17px 0 13px;
+    }
+    & .pulse-tabs {
+      justify-self: start;
+    }
+    & .pulse-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .pulse-grid > .pulse-feature,
+    & .pulse-grid > .pulse-next,
+    & .pulse-results > .pulse-load,
+    & .pulse-finance-grid > .pulse-income {
+      grid-column: 1/-1;
+    }
+    & .pulse-overview .pulse-next {
+      grid-row: 3;
+    }
+    & .pulse-results .pulse-load {
+      grid-row: 2;
+    }
+    & .pulse-metric {
+      padding: 12px 13px;
+      gap: 4px 9px;
+    }
+    & .pulse-metric > i {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+    }
+    & .pulse-metric > i .icon {
+      width: 18px;
+      height: 18px;
+    }
+    & .pulse-metric > strong {
+      font-size: 25px;
+    }
+    & .pulse-income-areas > button {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 0.65fr);
+    }
+  }
+  @container day-view (min-width:745px) and (max-width:907px) {
+    & .pulse-money-cards .pulse-metric {
+      grid-template-rows: minmax(34px, auto) auto 1fr auto;
+    }
+  }
+  @container day-view (max-width:744px) {
+    & .pulse-workspace {
+      --gap: 10px;
+      --px: 15px;
+    }
+    & .pulse-head h1 {
+      font-size: 24px;
+    }
+    & .pulse-head .subtitle {
+      font-size: 12px;
+      margin-top: 3px;
+    }
+    & .pulse-feature {
+      --px: 15px;
+    }
+    & .pulse-metric {
+      grid-template-columns: auto 1fr;
+      grid-template-areas: 'icon value' 'title title' 'caption caption';
+      align-content: start;
+    }
+    & .pulse-metric > strong {
+      justify-self: end;
+    }
+    & .pulse-money-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    & .pulse-money-cards .pulse-metric {
+      grid-template-areas: 'icon title value' 'icon caption value' 'icon caption link';
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 40%);
+      grid-template-rows: auto auto auto;
+      gap: 3px 9px;
+      padding: 12px;
+    }
+    & .pulse-money-cards .pulse-metric > strong {
+      grid-row: 1/3;
+      text-align: right;
+      font-size: clamp(15px, 72cqw / var(--amount-length), 21px);
+    }
+    & .pulse-metric-link {
+      justify-self: end;
+    }
+    & .pulse-grid {
+      display: flex;
+      flex-direction: column;
+    }
+    & .pulse-overview .pulse-next {
+      order: 1;
+    }
+    & .pulse-panel-heading {
+      padding-top: 13px;
+    }
+    & .pulse-head > .actions {
+      max-width: 55cqw;
+    }
+    & .pulse-filter select {
+      padding-inline: 13px 26px;
+      font-size: 12px;
+      height: 34px;
+      min-height: 34px;
+    }
+    & .pulse-filter .icon:first-child {
+      display: none;
+    }
+    & .pulse-filter .icon:last-child {
+      right: 8px;
+    }
+    & .pulse-source-heading {
+      flex-wrap: wrap;
+      gap: 7px 10px;
+    }
+    & .pulse-source-heading > strong {
+      order: 2;
+      max-width: none;
+      width: 100%;
+      font-size: 17px;
+    }
+  }
+  @container day-view (max-width:515px) {
+    & .workspace-heading {
+      grid-template-areas: 'title' 'filters' 'sections';
+      grid-template-columns: minmax(0, 1fr);
+      padding: 12px 0;
+      gap: 9px;
+    }
+    & .pulse-head > .actions {
+      max-width: none;
+      width: 100%;
+      justify-content: flex-start;
+    }
+    & .pulse-filter:first-child {
+      flex: 1;
+      max-width: none;
+    }
+    & .pulse-filter select {
+      padding-left: 10px;
+    }
+    & .pulse-tabs {
+      width: 100%;
+      padding: 3px;
+    }
+    & .pulse-tabs .btn {
+      padding: 0 6px;
+      flex: 1 1 auto;
+      height: 31px;
+      min-height: 31px;
+      font-size: 12px;
+    }
+    & .pulse-tabs .icon {
+      display: none;
+    }
+    & .pulse-metrics {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 7px;
+    }
+    & .pulse-metric {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: 'icon title value' 'icon caption value';
+      align-content: center;
+      min-height: 64px;
+      border-radius: 16px;
+      gap: 4px 10px;
+      padding: 10px 13px;
+    }
+    & .pulse-money-cards .pulse-metric {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: 'icon title' 'value value' 'caption caption' 'link link';
+      grid-template-rows: repeat(4, auto);
+      gap: 5px 9px;
+    }
+    & .pulse-money-cards .pulse-metric > strong {
+      grid-row: 2;
+      justify-self: start;
+      text-align: left;
+      font-size: clamp(16px, 180cqw / var(--amount-length), 22px);
+    }
+    & .pulse-metric-link {
+      justify-self: start;
+    }
+    & .pulse-period-note {
+      font-size: 11px;
+      align-items: start;
+      flex-wrap: wrap;
+    }
+    & .pulse-period-note span {
+      flex: 1 1 85%;
+    }
+    & .pulse-period-note > .btn.link {
+      margin-left: 18px;
+    }
+    & .pulse-finance-source {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3px;
+      padding-bottom: 13px;
+    }
+    & .pulse-source-value {
+      align-items: center;
+      justify-content: space-between;
+      flex-direction: row;
+      padding-left: 7px;
+      text-align: left;
+      flex-wrap: wrap;
+    }
+    & .pulse-finance-details .pulse-source-heading > .icon {
+      display: none;
+    }
+    & .pulse-forecast-section > summary {
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    & .pulse-forecast-section > summary > span {
+      order: 3;
+      width: 100%;
+    }
+    & .pulse-forecast-section > summary .icon:first-child {
+      display: none;
+    }
+    & .pulse-source-heading > .btn.link {
+      padding-inline: 3px;
+    }
+    & .pulse-source-heading h3 {
+      font-size: 14px;
+    }
+    & .pulse-workspace {
+      --px: 13px;
+    }
+  }
+  @container day-view (max-width:305px) {
+    & .pulse-tabs .btn {
+      font-size: 11.5px;
+      padding-inline: 2px;
+    }
+    & .pulse-head > .actions {
+      gap: 4px;
+    }
+  }
+  @container pulse-panel (max-width:685px) {
+    & .pulse-contract-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    & .pulse-contract-series {
+      padding: 0 2px;
+    }
+    & .pulse-series-meter {
+      gap: 8px;
+      grid-template-columns: minmax(0, 1fr) minmax(33px, 0.75fr) minmax(0, 1fr);
+    }
+    & .pulse-month-value {
+      font-size: 10.5px;
+    }
+    & .pulse-months {
+      gap: 2px;
+    }
+  }
+  @container pulse-panel (max-width:562px) {
+    & .pulse-months {
+      --bar-h: 73px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px 2px;
+    }
+    & .pulse-month:nth-child(-n + 6) {
+      border-bottom: 1px solid var(--guide, var(--line));
+    }
+    & .pulse-legend {
+      gap: 5px 13px;
+    }
+  }
+  @container pulse-panel (max-width:375px) {
+    & .pulse-donut-area {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      padding-block: 10px 13px;
+    }
+    & .pulse-donut {
+      width: 130px;
+    }
+    & .pulse-donut-legend button {
+      padding-block: 5px;
+    }
+    & .pulse-panel-heading {
+      align-items: flex-start;
+      gap: 8px;
+    }
+    & .pulse-panel-heading h3 {
+      font-size: 14px;
+    }
+    & .pulse-panel-heading p {
+      font-size: 11.5px;
+    }
+    & .pulse-work-sectors > button,
+    & .pulse-sector-labels {
+      font-size: 11px;
+      gap: 4px;
+      grid-template-columns: minmax(0, 1fr) 34px 57px 47px;
+    }
+    & .pulse-work-sectors strong {
+      font-size: 12px;
+    }
+    & .pulse-stage-age > button {
+      gap: 8px;
+      grid-template-columns: minmax(0, 1fr) 54px 45px;
+    }
+    & .pulse-stage-age > button > span,
+    & .pulse-bar-label {
+      font-size: 12px;
+    }
+    & .pulse-income-areas > button {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px;
+    }
+    & .pulse-income-areas i {
+      grid-row: 2;
+      grid-column: 1/-1;
+    }
+    & .pulse-series-meter {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4px;
+    }
+    & .pulse-series-meter i {
+      grid-row: 2;
+      grid-column: 1/-1;
+    }
+    & .pulse-contract-case {
+      flex-direction: column;
+      gap: 3px;
+    }
+    & .pulse-month-plot {
+      gap: 2px;
+    }
+    & .pulse-months {
+      padding-inline: 5px;
+    }
+  }
+  @media (max-height: 575px) {
+    & .workspace-heading {
+      position: relative;
+    }
+    & .workspace-heading::before {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .pulse-surface[data-motion='true'] {
+      & .pulse-feature::before {
+        animation: pulse-water 0.8s cubic-bezier(0.2, 0.8, 0.27, 1);
+      }
+      & .pulse-month-plot > i {
+        animation: pulse-rise 0.46s cubic-bezier(0.21, 0.75, 0.2, 1);
+      }
+      & .pulse-bar-track > i,
+      & .pulse-age-track > b,
+      & .pulse-income-areas b,
+      & .pulse-series-meter b {
+        animation: pulse-length 0.42s ease;
+      }
+      & .pulse-donut::before {
+        animation: pulse-round 0.55s cubic-bezier(0.2, 0.8, 0.25, 1);
+      }
+    }
+  }
+  &:has(> .pulse-surface[data-motion='false']) * {
+    transition: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    & * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    & {
+      --glass: white;
+      --blur: none;
+      --glass-art: none;
+    }
+    &::before,
+    &::after,
+    & .pulse-feature::before {
+      display: none;
+    }
+    & .workspace-heading::before,
+    & .pulse-filter,
+    & .pulse-tabs {
+      background: var(--sky);
+    }
+  }
+  @media (forced-colors: active) {
+    & button,
+    & .pulse-panel,
+    & .pulse-drill {
+      border: 1px solid ButtonText;
+      box-shadow: none;
+    }
+    & button[aria-pressed='true'] {
+      outline: 2px solid Highlight;
+    }
+    & .pulse-month-plot > i,
+    & .pulse-legend i,
+    & .pulse-bar-track > i,
+    & .pulse-donut::before {
+      forced-color-adjust: none;
+    }
+  }
+}
+:root[data-lex-theme]:not([data-lex-theme='blue'])
+  #workspace:has(> .pulse-surface[data-follow-theme='true']) {
+  --pulse-teal: color-mix(in srgb, #008778 80%, var(--personal-hover));
+  --pulse-purple: color-mix(in srgb, #7952c2 72%, var(--personal-hover));
+  & .pulse-feature {
+    background: linear-gradient(125deg, var(--nav), var(--water-tone));
+  }
+  & .pulse-feature::before {
+    background-blend-mode: luminosity;
+    background-color: var(--water-tone);
+    filter: none;
+  }
+  & .pulse-feature::after {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--nav) 60%, transparent), transparent 95%),
+      linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--nav) 91%, transparent),
+        color-mix(in srgb, var(--nav) 76%, transparent) 70%,
+        transparent
+      );
+  }
+  & .pulse-filter {
+    background: linear-gradient(160deg, #ffffffea, color-mix(in srgb, var(--soft) 68%, transparent));
+  }
+}
+#workspace:has(> .pulse-surface[data-skin='paper']) {
+  & .pulse-feature::before {
+    display: none;
+  }
+  & .pulse-feature {
+    background: var(--navy);
+  }
+}
+@keyframes pulse-sticky {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pulse-rise {
+  from {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes pulse-length {
+  from {
+    transform: scaleX(0.08);
+  }
+}
+@keyframes pulse-round {
+  from {
+    transform: rotate(-25deg) scale(0.92);
+    opacity: 0.42;
+  }
+}
+@keyframes pulse-water {
+  from {
+    transform: scale(1.07) translate(2%, 1%);
+  }
+}

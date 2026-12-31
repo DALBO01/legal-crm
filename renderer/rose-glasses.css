@@ -1,0 +1,438 @@
+/* The switch and the postcard are only mounted on the hearings calendar. */
+#workspace .rose-head {
+  flex-wrap: wrap;
+  gap: 9px;
+  & .actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+.rose-toggle,
+.rose-remove {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 560;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  min-height: 34px;
+  white-space: nowrap;
+  border-radius: 100px;
+  cursor: pointer;
+}
+.rose-toggle {
+  padding: 5px 10px 5px 12px;
+  color: #90345d;
+  border: 1px solid #eac8d7;
+  background: linear-gradient(150deg, #fff, #fff2f6);
+  box-shadow:
+    inset 0 1px 1px white,
+    0 1px 3px #7b143909;
+}
+.rose-mark {
+  width: 23px;
+  height: 16px;
+  flex: none;
+  overflow: visible;
+}
+.rose-toggle > i {
+  width: 30px;
+  height: 18px;
+  border-radius: 20px;
+  position: relative;
+  flex: none;
+  background: #dfc4ce;
+  box-shadow: inset 0 1px 2px #6a173226;
+}
+.rose-toggle > i::before {
+  content: '';
+  position: absolute;
+  background: #fff;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow:
+    0 0.5px 2px #5128374f,
+    inset 0 1px 0.5px #fffb;
+}
+.rose-toggle:hover {
+  border-color: #d37199;
+  box-shadow: 0 2px 12px #b12b6814;
+}
+.rose-toggle[aria-checked='true'] {
+  background: linear-gradient(135deg, #fff3f9, #ffd4e3);
+  border-color: #f5a5c4;
+  color: #8d1449;
+}
+.rose-toggle[aria-checked='true'] > i {
+  background: linear-gradient(120deg, #c51c62, #ef5083);
+}
+.rose-toggle[aria-checked='true'] > i::before {
+  left: 14px;
+}
+.rose-toggle:focus-visible,
+.rose-remove:focus-visible {
+  outline: 3px solid #943267;
+  outline-offset: 2px;
+}
+@media (max-width: 1100px) {
+  #workspace .rose-head .actions {
+    gap: 7px;
+  }
+  .rose-toggle {
+    padding-inline: 9px;
+    gap: 5px;
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 940px) {
+  #workspace .rose-head > .actions {
+    justify-content: flex-start;
+  }
+  #workspace .rose-head .court-source {
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) {
+  #workspace .rose-head > .actions {
+    flex: 1 1 100%;
+  }
+  #workspace .rose-head > .actions > .btn {
+    min-width: auto;
+    width: auto;
+  }
+}
+.calendar-shell.rose-active {
+  --rail: clamp(248px, 29%, 402px);
+  grid-template-columns: minmax(0, 1fr) var(--rail);
+  background: #fffbfd;
+  & .month-day,
+  & .time-column {
+    background: transparent;
+    border-color: #f2e4ec;
+  }
+  & .time-day-head,
+  & .time-axis,
+  & .month-weekday,
+  & .month-day.outside {
+    background: #fff4f8;
+    color: #815269;
+  }
+  & .month-day.selected-day,
+  & .time-column.selected-day {
+    background: #fee7f0;
+  }
+  & .time-day-head.selected-day {
+    box-shadow: inset 0 -2px #ba326e;
+  }
+  & .time-day-head.today.calendar-head strong {
+    background: #b22861;
+    color: white;
+  }
+  & .time-day-head.today .weekday {
+    color: #99174c;
+  }
+  & .month-date.today {
+    background: #b22861;
+    color: white;
+  }
+  & .month-date:hover {
+    background: #f0c1d6;
+    color: #632441;
+  }
+  & .time-column {
+    cursor: default;
+  }
+}
+.rose-scene {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rail, 30%);
+  z-index: 12;
+  overflow: hidden;
+  container: rose-scene / size;
+  isolation: isolate;
+  text-align: center;
+  color: #571638;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 54%, #fff7df 2%, #ffe6d0a6 64%, transparent),
+    radial-gradient(ellipse at 3% 1%, #eaa6ed, transparent 50%),
+    linear-gradient(161deg, #ed89b9, #ffb2bf 34%, #ffceaa 60%, #ffdbb5 72%, #ee8ba7);
+  box-shadow: inset 1px 0 1px #ffffff7a;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.rose-leaving {
+  pointer-events: none;
+  overflow: visible;
+}
+.rose-horizon {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  width: min(105cqw, 69cqh);
+  background: linear-gradient(180deg, #fffbe184 0%, #fffcde19);
+  border: 1px solid #fff9db40;
+  border-radius: 50%;
+  box-shadow: 0 0 60px #fff7df45;
+  z-index: -2;
+}
+.rose-shore {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  bottom: -1px;
+  height: 28%;
+  z-index: -1;
+}
+.rose-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.rose-stars > i {
+  display: block;
+  position: absolute;
+  width: clamp(5px, 1.8cqw, 13px);
+  aspect-ratio: 0.77;
+  clip-path: polygon(51% 0, 63% 39%, 100% 50%, 63% 60%, 49% 100%, 37% 61%, 0 50%, 38% 39%);
+  background: #fffbe9;
+  opacity: 0.76;
+}
+.rose-stars > i:nth-child(3n) {
+  width: 4px;
+  opacity: 0.94;
+}
+.rose-postcard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3.5cqh, 28px);
+  padding: 12px;
+}
+.rose-glasses {
+  width: min(85cqw, 77cqh, 560px);
+  flex: none;
+  perspective: 800px;
+}
+.rose-frame {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  transform: rotate(-6deg) rotateY(-9deg);
+  filter: drop-shadow(0 12px 8px #96255338) drop-shadow(0 3px 2px #76123730);
+}
+.rose-message strong {
+  display: block;
+  font-size: clamp(25px, min(10.2cqw, 8.5cqh), 58px);
+  font-weight: 760;
+  line-height: 1.01;
+  color: #63153d;
+  letter-spacing: -0.055em;
+  text-shadow: 0 1px 3px #fff8e370;
+  text-wrap: balance;
+}
+.rose-message p {
+  margin: clamp(9px, 2.5cqh, 19px) 0 0;
+  color: #782748;
+  font-size: clamp(12px, min(4.25cqw, 3.1cqh), 17px);
+  letter-spacing: -0.012em;
+  line-height: 1.36;
+  font-weight: 500;
+}
+.rose-remove {
+  height: clamp(36px, 7cqh, 45px);
+  flex: none;
+  padding-inline: clamp(15px, 5cqw, 25px);
+  color: #891746;
+  border: 1px solid #fff;
+  background: linear-gradient(167deg, #fffffffc, #fff0f3e6);
+  box-shadow:
+    inset 0 1px 0 white,
+    0 6px 17px #6d114b1c;
+  font-size: clamp(12px, 3.8cqw, 15px);
+  font-weight: 615;
+  z-index: 1;
+}
+.rose-remove:hover {
+  background: white;
+  box-shadow: 0 5px 16px #8f1b4c38;
+}
+@container rose-scene (max-height:388px) {
+  .rose-postcard {
+    gap: 9px;
+  }
+  .rose-glasses {
+    width: min(70cqw, 67cqh);
+  }
+  .rose-message strong {
+    font-size: clamp(21px, 7.65cqh, 30px);
+  }
+  .rose-message p {
+    font-size: 12px;
+    margin-top: 7px;
+  }
+}
+@media (max-width: 760px) {
+  .calendar-shell.rose-active {
+    --rail: 100%;
+    grid-template-columns: 1fr;
+  }
+  .calendar-shell.rose-active > .calendar-canvas {
+    visibility: hidden;
+  }
+}
+
+/* Paper planes are independent of the new calendar and never intercept input. */
+.rose-flights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 15;
+}
+.rose-plane {
+  width: 64px;
+  height: 42px;
+  left: -32px;
+  top: -21px;
+  position: absolute;
+  filter: drop-shadow(1px 3px 3px #7f1b5333);
+  transform-origin: 50% 50%;
+}
+.rose-plane > i {
+  position: absolute;
+  inset: 0;
+}
+.rose-sheet {
+  background: linear-gradient(120deg, #ffbdd6, #e24990);
+  border-radius: 3px;
+}
+.rose-fold {
+  background: #af235a;
+}
+.rose-wing {
+  background: linear-gradient(155deg, #fff, #ffa8c8);
+}
+.rose-wing:last-child {
+  background: linear-gradient(180deg, #ffe4f0, #fff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rose-toggle,
+  .rose-remove {
+    transition:
+      box-shadow 0.2s,
+      background 0.2s,
+      transform 0.2s;
+  }
+  .rose-toggle:active,
+  .rose-remove:active {
+    transform: scale(0.96);
+  }
+  .rose-arriving .rose-sun {
+    animation: rose-rise 1.45s cubic-bezier(0.2, 0.72, 0.26, 1) 0.32s backwards;
+  }
+  .rose-arriving .rose-glint {
+    animation:
+      rose-sheen 0.95s ease-in-out 1.05s,
+      rose-sheen 1s ease-in-out 3.48s;
+  }
+  .rose-arriving .rose-twinkle {
+    animation: rose-twinkle 1s ease-in-out 1.1s 3;
+  }
+  .rose-arriving .rose-birds {
+    animation: rose-wing 3.6s ease-out 0.25s backwards;
+  }
+  .rose-arriving .rose-surf {
+    animation: rose-surf 1.25s ease-in-out 3 alternate;
+  }
+  .rose-arriving .rose-wave {
+    animation: rose-water 2.3s ease-in-out 2 alternate;
+  }
+  .rose-arriving .rose-wave:nth-child(3) {
+    animation-direction: alternate-reverse;
+  }
+  .rose-arriving .rose-stars > i {
+    animation: rose-twinkle 1.5s ease-in-out calc(0.04s * var(--i)) 2;
+  }
+  .rose-frame {
+    transition: transform 0.55s cubic-bezier(0.2, 0.74, 0.2, 1);
+  }
+  .rose-glasses:hover .rose-frame {
+    transform: rotate(4deg) rotateY(12deg) scale(1.06);
+  }
+}
+@keyframes rose-rise {
+  from {
+    transform: translateY(46px);
+    opacity: 0.28;
+  }
+}
+@keyframes rose-sheen {
+  to {
+    transform: translateX(825px);
+  }
+}
+@keyframes rose-twinkle {
+  0%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.5) rotate(10deg);
+    opacity: 1;
+  }
+}
+@keyframes rose-wing {
+  from {
+    transform: translate(62px, 18px);
+  }
+}
+@keyframes rose-surf {
+  from {
+    transform: translateX(9px);
+  }
+  to {
+    transform: translateX(-10px);
+  }
+}
+@keyframes rose-water {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(8%);
+  }
+}
+@media (forced-colors: active) {
+  .rose-toggle,
+  .rose-remove,
+  .rose-toggle > i {
+    border: 1px solid ButtonText;
+  }
+  .rose-toggle > i::before {
+    background: ButtonText;
+  }
+  .rose-message p,
+  .rose-message strong {
+    color: CanvasText;
+  }
+}

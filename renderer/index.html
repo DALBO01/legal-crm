@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src blob:; object-src 'none'; connect-src 'self'; worker-src 'self' blob:; media-src blob:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Юридична CRM</title>
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div id="app"><div class="starting">Відкриваємо робочий простір…</div></div>
+    <div id="overlay-root"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="privacy-shield" class="privacy-shield" role="status" hidden>
+      <img src="logo.svg" alt="" /><strong>Вміст CRM приховано</strong
+      ><span>Поверніться до програми, щоб продовжити роботу.</span>
+    </div>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
