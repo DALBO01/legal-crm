@@ -1,6 +1,7 @@
 {
   "name": "legal-crm-workspace",
   "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "main": "desktop/main.cjs",
   "dependencies": {

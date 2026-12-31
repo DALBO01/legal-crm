@@ -16,6 +16,7 @@ for (const [key, item] of packages) {
   );
 }
 const expected = [
+  'LICENSE',
   'README.md',
   'START.md',
   'DEVELOPER.md',
@@ -82,6 +83,10 @@ if (inGit) {
     execFileSync('git', ['check-ignore', '-q', name]);
   }
 }
+assert.equal(JSON.parse(read('package.json')).license, 'SEE LICENSE IN LICENSE');
+assert.equal(JSON.parse(read('package-lock.json')).packages[''].license, 'SEE LICENSE IN LICENSE');
+assert.ok(read('LICENSE').includes('безоплатне некомерційне використання'));
+assert.ok(read('dist/notices.txt').startsWith(read('LICENSE').trimEnd() + '\n\n'));
 assert.deepEqual(
   readdirSync('dist')
     .filter((x) => x !== '.DS_Store')
