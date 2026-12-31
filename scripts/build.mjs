@@ -22,7 +22,11 @@ for (const file of Object.keys(result.metafile.inputs)) {
   const match = file.match(/^(.*?node_modules\/(?:@[^/]+\/)?[^/]+)\//);
   if (match) packages.add(match[1]);
 }
-const notices = [(await readFile('LICENSE', 'utf8')).trimEnd(), 'Ліцензії сторонніх компонентів'];
+const notices = [
+  (await readFile('NOTICE', 'utf8')).trimEnd(),
+  (await readFile('LICENSE', 'utf8')).trimEnd(),
+  'Ліцензії сторонніх компонентів',
+];
 for (const dir of [...packages].sort()) {
   const { name, version, license } = JSON.parse(await readFile(join(dir, 'package.json')));
   const file = (await readdir(dir)).find((x) => /^licen[cs]e(?:\.md|\.txt)?$/i.test(x));

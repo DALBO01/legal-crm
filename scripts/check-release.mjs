@@ -17,6 +17,7 @@ for (const [key, item] of packages) {
 }
 const expected = [
   'LICENSE',
+  'NOTICE',
   'README.md',
   'START.md',
   'DEVELOPER.md',
@@ -83,10 +84,14 @@ if (inGit) {
     execFileSync('git', ['check-ignore', '-q', name]);
   }
 }
-assert.equal(JSON.parse(read('package.json')).license, 'SEE LICENSE IN LICENSE');
-assert.equal(JSON.parse(read('package-lock.json')).packages[''].license, 'SEE LICENSE IN LICENSE');
-assert.ok(read('LICENSE').includes('безоплатне некомерційне використання'));
-assert.ok(read('dist/notices.txt').startsWith(read('LICENSE').trimEnd() + '\n\n'));
+assert.equal(JSON.parse(read('package.json')).license, 'Apache-2.0');
+assert.equal(JSON.parse(read('package-lock.json')).packages[''].license, 'Apache-2.0');
+const license = read('LICENSE').trimEnd();
+const notice = read('NOTICE').trimEnd();
+assert.match(license, /Apache License\s+Version 2\.0, January 2004/);
+assert.ok(license.includes('END OF TERMS AND CONDITIONS'));
+assert.ok(notice.includes('This product includes software from the Legal CRM project'));
+assert.ok(read('dist/notices.txt').startsWith([notice, license, ''].join('\n\n')));
 assert.deepEqual(
   readdirSync('dist')
     .filter((x) => x !== '.DS_Store')
